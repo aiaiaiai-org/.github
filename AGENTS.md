@@ -188,3 +188,55 @@ Do not ask for confirmation when this policy already grants authority to
 continue. If the task cannot be completed, identify the concrete blocker and
 the exact state reached instead of giving a generic access or tooling
 disclaimer.
+
+### Commit authorship and contribution attribution
+
+This policy applies to every contributor, human or AI, regardless of their GitHub
+account, coding agent, editor, or automation provider. Never hard-code a
+particular person's or agent's identity as the default author or co-author.
+
+Before creating a commit:
+
+1. Identify who actually authored the change, who materially co-authored it,
+   who only assisted, and which authenticated account will perform the write.
+   Determine this from the current work, not the PR creator, repository owner,
+   tool name, or an earlier commit.
+2. Inspect the effective Git author and committer identities and the available
+   commit-creation mechanism. Confirm the identities are authorized and belong
+   to the intended contributors. Never silently substitute another identity.
+3. Set the Git `Author` to the actual primary author when the commit mechanism
+   supports that identity. The `Committer` records who actually committed the
+   revision; it may differ from the author. If the tool cannot preserve the
+   correct author/committer distinction, stop and report that limitation rather
+   than misattribute the commit.
+4. Add one `Co-authored-by: Name <email>` trailer for each contributor who
+   materially co-authored that commit, using an identity/email the contributor
+   has authorized. Do not add a co-author merely because their tool was used.
+   Use `Assisted-by: Tool Name` for tools that assisted without co-authoring,
+   where applicable. Do not fabricate email addresses, GitHub identities, or
+   contributions; do not include the primary author again as a co-author.
+5. Separate trailers from the commit body with a blank line, keep one trailer
+   per line, and inspect the final commit message and Git metadata after the
+   write. Check that GitHub attributes linked identities as intended when
+   applicable. GitHub account association and cryptographic `Verified` commit
+   signatures are separate properties; neither proves actual authorship.
+
+A contributor may bring their own coding agent. The agent must be able to
+follow these rules on its first contribution without modifying this policy or
+knowing any organization-specific personal identities. If the author, email,
+contribution role, or write identity cannot be established reliably, request
+only the missing information before committing; never guess.
+
+Example (illustrative placeholders, not identities to copy):
+
+```text
+feat: implement a change
+
+Co-authored-by: Collaborator <collaborator@example.com>
+Assisted-by: Code review tool
+```
+
+The example assumes the primary author's identity is recorded in the Git
+commit metadata, not repeated in the message. Include a co-author trailer only
+when the collaborator actually co-authored the change. Repository-specific
+rules may add attribution requirements but must not falsify authorship.
